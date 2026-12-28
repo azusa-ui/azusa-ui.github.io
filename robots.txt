@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azusa-ui.github.io/sitemap.xml
