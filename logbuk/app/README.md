@@ -3,8 +3,8 @@
 A free logbook for a public health field attachment at a district health office in Malaysia. It runs on the phone, works offline and needs no account.
 
 - Write rough notes and add photos, then turn them into a structured entry.
-- Track key areas, activities, supervisor meetings and leave.
-- Export a Word log book, evaluation form Part A and reflection report.
+- Track areas, activities, supervisor meetings and leave.
+- Export a Word logbook, progress report and reflection.
 - Save reports and compile them into one.
 
 ## Install
@@ -22,7 +22,7 @@ Never enter patient names, IC numbers or addresses.
 
 Put these files in any static web host with HTTPS, such as GitHub Pages. No build step is needed.
 
-This is an independent tool. It is not an official product of USM or the Ministry of Health Malaysia.
+This is an independent personal project. It is not linked to or endorsed by any university, ministry or employer. Check the format your own programme asks for.
 
 ## Licences
 
