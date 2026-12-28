@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logbuk: public health attachment logbook</title>
+<meta name="description" content="Turn rough field notes and photos into a finished public health attachment logbook. Free, offline, for Android, iPhone and browser.">
+<meta property="og:title" content="Logbuk"><meta property="og:description" content="Rough notes in. Logbook done. A free offline logbook for public health field attachments."><meta property="og:image" content="https://azusa-ui.github.io/logbuk/app/icons/icon-512.png">
+<link rel="icon" href="app/icons/icon-192.png"><link rel="stylesheet" href="site.css"></head><body>
+<header class="hero"><div class="wrap hg"><div>
+<p class="brand"><img src="app/icons/icon-192.png" alt="" width="56" height="56"> Logbuk</p>
+<h1>Rough notes in. Logbook done.</h1>
+<p class="lead">A free logbook for public health field attachments in Malaysia. Write a few words after each activity, tap the phrases that are true, and get a finished entry in English or Malay.</p>
+<div class="get" id="get">
+<a class="b" id="d-android" href="logbuk.apk" download>Download for Android</a>
+<a class="b" id="d-iphone" href="#iphone">Get it on iPhone</a>
+<a class="b" id="d-web" href="app/">Open in browser</a></div>
+<p class="small">Version <span id="v">1.2.0</span>. No account. No internet needed after the first open.</p>
+</div><img class="ph" src="img/entry.webp" width="585" height="1170" alt="A finished logbook entry in Logbuk, written from short notes. The case shown is made up."></div></header>
+<main class="wrap">
+<section><h2>From the field to the logbook</h2>
+<ol class="steps"><li><img src="img/notes.webp" width="585" height="1170" loading="lazy" alt="The notes screen with a short Malay note about a dengue visit"><h3>Jot it down</h3><p>Type a rough note in any style. Add photos. Save it for later if you are rushing.</p></li>
+<li><img src="img/phrases.webp" width="585" height="1170" loading="lazy" alt="The Quick draft screen with ready-made phrases to tap"><h3>Tap what is true</h3><p>Logbuk suggests phrases for that activity and joins them into sentences. This step uses no AI, so nothing is made up.</p></li>
+<li><img src="img/entry.webp" width="585" height="1170" loading="lazy" alt="The finished entry, ready to check"><h3>Check and export</h3><p>Edit the entry, then download a Word log book for any period, with photos and a coverage table.</p></li></ol>
+<p class="small">The dengue case in these pictures is made up.</p></section>
+<section><h2>Install it</h2><div class="cols">
+<div id="android"><h3>Android</h3><ol><li><a href="logbuk.apk" download>Download the APK</a>.</li><li>Open it and allow installs from your browser if asked.</li><li>If Play Protect warns you, tap More details, then Install anyway. It warns because the app is not from the Play Store.</li></ol><p class="small">Android 8 or newer. SHA-256: <code id="sha">80a85f690d5bfb0437422a39c93d624c61d5e09d2348f9f85b30a70a3910ecb7</code></p></div>
+<div id="iphone"><h3>iPhone and iPad</h3><ol><li>Open <a href="app/">the app page</a> in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open Logbuk from the new icon and write only there. Safari keeps separate data.</li></ol><p class="small">There is no App Store version.</p></div>
+<div id="browser"><h3>Computer or any browser</h3><ol><li><a href="app/">Open Logbuk</a>.</li><li>In Chrome or Edge, choose Install app from the menu to keep it offline.</li></ol><p class="small">Entries stay in that browser on that device.</p></div></div>
+<p class="note">Entries are stored only on your device. Download a backup every week from Settings. Never enter patient names, IC numbers or addresses.</p></section>
+<section id="tested"><h2>How it was tested</h2>
+<p>Version 1.2.0 was checked on 28 December 2026. These are automatic checks and a timing model, run with Claude, an AI assistant. <b>No one has yet scored Logbuk in a user study.</b></p>
+<table><thead><tr><th scope="col">Check</th><th scope="col">Method</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Accessibility</td><td>axe-core 4.14 rules for WCAG 2.2 level A and AA, on 11 screens in light and dark mode</td><td>No failures found</td></tr>
+<tr><td>Accessibility, speed and good practice</td><td>Google Lighthouse 13.9 on a simulated phone, scores out of 100</td><td>Accessibility 100, speed 98, best practices 100</td></tr>
+<tr><td>Works in main browsers</td><td>Write an entry with a photo, save, reopen and export to Word, in Chrome, Firefox and the engine used by Safari</td><td>Passed in all three</td></tr>
+<tr><td>Time for a finished entry</td><td>Keystroke-Level Model, with one dengue visit as the example</td><td>73 seconds predicted, against 145 seconds to type the same text by hand</td></tr>
+<tr><td>Android app</td><td>Saving files, camera and installing an update, on a virtual Android 15 phone (version 1.0.0)</td><td>Passed. The full app was not run on that phone</td></tr>
+<tr><td>User satisfaction</td><td>System Usability Scale with real users</td><td>Not done yet</td></tr>
+</tbody></table>
+<p class="small">Predicted times come from the <a href="https://doi.org/10.1145/358886.358895">Keystroke-Level Model</a>. They assume a practised user who makes no mistakes, and they exclude thinking of what to write. Automatic accessibility rules cannot find every barrier.</p>
+<h3>Problems found and fixed</h3><ul><li>Photos did not save in Safari's engine when storage was temporary, as in a private window.</li><li>The day buttons on the Entries screen were too narrow to tap easily, and screen readers got the wrong label.</li><li>Places and colleagues had to be typed again for every entry. Logbuk now suggests earlier ones.</li><li>The request sent to AI apps was long and asked for computer code. It is now short, plain language.</li></ul>
+<h3>Help with the user test</h3><p>The user test has five short tasks and the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5972216">System Usability Scale</a>, a standard ten-question usability score. It takes about ten minutes and asks for no name.</p><p><a class="b alt" href="test/">Take the user test</a></p></section>
+<section id="feedback"><h2>Send feedback</h2><p>Tell me what is slow, confusing or missing.</p>
+<form id="ff"><label for="ft">About</label><select id="ft"><option>Something does not work</option><option>An idea or improvement</option><option>A phrase or activity to add</option><option>Something else</option></select>
+<label for="fw">Where I use it</label><select id="fw"><option>Android app</option><option>iPhone</option><option>Browser</option><option>Have not tried it yet</option></select>
+<label for="fx">Your feedback</label><textarea id="fx" rows="5" required placeholder="What happened, and what did you expect?"></textarea>
+<p class="small">Posting on GitHub is public and needs a free account. Leave out patient details and anything private.</p>
+<div class="get"><button class="b alt" type="submit">Post on GitHub</button><button class="b line" type="button" id="fs">Share or copy the message</button></div><p id="fm" role="status"></p></form>
+<p><a href="https://github.com/azusa-ui/azusa-ui.github.io/issues?q=is%3Aissue+Logbuk">See feedback already posted</a></p></section>
+</main>
+<footer class="wrap"><p>© 2026 AZul. Free under the <a href="LICENSE">MIT License</a>. Independent of USM and the Ministry of Health Malaysia, and not an official product of either. <a href="THIRD-PARTY.txt">Open-source parts</a>.</p></footer>
+<script>
+const $=i=>document.getElementById(i),ua=navigator.userAgent,on=/Android/.test(ua)?'d-android':/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'d-iphone':'d-web';
+$(on).classList.add('main');$('get').prepend($(on));
+fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(/^\d+\.\d+\.\d+$/.test(j.version))$('v').textContent=j.version}).catch(()=>{});
+const msg=()=>`Logbuk ${$('v').textContent}\nAbout: ${$('ft').value}\nUsing: ${$('fw').value}\n\n${$('fx').value.trim()}`;
+$('ff').onsubmit=e=>{e.preventDefault();const t=$('fx').value.trim();if(!t)return;window.open('https://github.com/azusa-ui/azusa-ui.github.io/issues/new?title='+encodeURIComponent('Logbuk: '+t.replace(/\s+/g,' ').slice(0,60))+'&body='+encodeURIComponent(msg().slice(0,5000)),'_blank','noopener');$('fm').textContent='GitHub opened in a new tab. Press Create there to send it.'};
+$('fs').onclick=async()=>{if(!$('fx').value.trim()){$('fm').textContent='Write your feedback first.';$('fx').focus();return}try{if(navigator.share){await navigator.share({text:msg()});return}await navigator.clipboard.writeText(msg());$('fm').textContent='Copied. Paste it into a message to the person who shared Logbuk with you.'}catch(e){if(e.name!=='AbortError')$('fm').textContent='Could not copy. Select the text and copy it by hand.'}};
+</script></body></html>
