@@ -43,9 +43,10 @@
 <form id="ff"><label for="ft">About</label><select id="ft"><option>Something does not work</option><option>An idea or improvement</option><option>A phrase or activity to add</option><option>Something else</option></select>
 <label for="fw">Where I use it</label><select id="fw"><option>Android app</option><option>iPhone</option><option>Browser</option><option>Have not tried it yet</option></select>
 <label for="fx">Your feedback</label><textarea id="fx" rows="5" required placeholder="What happened, and what did you expect?"></textarea>
-<p class="small">Your email app opens with the message filled in. Only the maker of Logbuk reads it. Leave out patient details.</p>
-<div class="get"><button class="b alt" type="submit" data-goatcounter-click="feedback-email" data-goatcounter-title="Feedback email tapped">Send by email</button><button class="b line" type="button" id="fs">Share or copy the message</button></div><p id="fm" role="status"></p></form>
-<p>No email app? Write to <a id="em" href="#feedback">the maker of Logbuk</a>.</p><p>Have a GitHub account? <a href="https://github.com/azusa-ui/azusa-ui.github.io/issues">Post it there</a>. It will be public.</p></section>
+<label for="fc">Phone or email, if you want a reply (optional)</label><input type="text" id="fc" maxlength="120" autocomplete="off">
+<p class="small">No account needed. Your message is saved in the maker's private Google Sheet. Leave out patient details.</p>
+<div class="get"><button class="b alt" type="submit" id="fb">Send feedback</button><button class="b line" type="button" id="fe" data-goatcounter-click="feedback-email" data-goatcounter-title="Feedback email tapped">Send by email</button><button class="b line" type="button" id="fs">Share or copy the message</button></div><p id="fm" role="status"></p></form>
+<p>Or write to <a id="em" href="#feedback">the maker of Logbuk</a>.</p><p>Have a GitHub account? <a href="https://github.com/azusa-ui/azusa-ui.github.io/issues">Post it there</a>. It will be public.</p></section>
 </main>
 <footer class="wrap"><p>© 2026 AZul. Free under the <a href="LICENSE">MIT License</a>. This website counts visits and button taps with GoatCounter, without cookies. The app itself counts nothing. A personal project, not linked to or endorsed by any university, ministry or employer. Check the format your own programme asks for. <a href="THIRD-PARTY.txt">Open-source parts</a>.</p></footer>
 <script>
@@ -54,7 +55,11 @@ $(on).classList.add('main');$('get').prepend($(on));
 fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(/^\d+\.\d+\.\d+$/.test(j.version))$('v').textContent=j.version}).catch(()=>{});
 const msg=()=>`Logbuk ${$('v').textContent}\nAbout: ${$('ft').value}\nUsing: ${$('fw').value}\n\n${$('fx').value.trim()}`;
 const mail=['azulmachang','gmail.com'].join('@');$('em').textContent=mail;$('em').href='mailto:'+mail+'?subject=Logbuk%20feedback';
-$('ff').onsubmit=e=>{e.preventDefault();if(!$('fx').value.trim()){$('fm').textContent='Write your feedback first.';$('fx').focus();return}location.href='mailto:'+mail+'?subject='+encodeURIComponent('Logbuk: '+$('ft').value)+'&body='+encodeURIComponent(msg().slice(0,1800).replace(/\n/g,'\r\n'));$('fm').textContent='Tap Send in your email app. If nothing opened, tap Share or copy the message and send it to '+mail+'.'};
+const full=()=>{if($('fx').value.trim())return true;$('fm').textContent='Write your feedback first.';$('fx').focus();return false};
+$('ff').onsubmit=async e=>{e.preventDefault();if(!full())return;$('fb').disabled=true;$('fm').textContent='Sending…';
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSerr7JbCuAIqZbeA4R9MBxFkzdrWT-72figopN40DhF2YPJaQ/formResponse',{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams({'entry.1448713907':$('fx').value.trim(),'entry.819495656':$('ft').value,'entry.218918550':$('fw').value+', '+$('v').textContent,'entry.923470802':$('fc').value.trim()})});$('fm').textContent='Thank you, sent.';$('fx').value=''}
+catch{$('fm').textContent='Not sent. Check your internet and try again, or tap Send by email. Your message is still here.'}$('fb').disabled=false};
+$('fe').onclick=()=>{if(!full())return;location.href='mailto:'+mail+'?subject='+encodeURIComponent('Logbuk: '+$('ft').value)+'&body='+encodeURIComponent(msg().slice(0,1800).replace(/\n/g,'\r\n'));$('fm').textContent='Tap Send in your email app. If nothing opened, tap Share or copy the message and send it to '+mail+'.'};
 $('fs').onclick=async()=>{if(!$('fx').value.trim()){$('fm').textContent='Write your feedback first.';$('fx').focus();return}try{if(navigator.share){await navigator.share({text:msg()});return}await navigator.clipboard.writeText(msg());$('fm').textContent='Copied. Paste it into a message to the person who shared Logbuk with you.'}catch(e){if(e.name!=='AbortError')$('fm').textContent='Could not copy. Select the text and copy it by hand.'}};
 </script><script data-goatcounter="https://azulfa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
